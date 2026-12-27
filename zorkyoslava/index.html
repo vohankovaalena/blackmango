@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Zorka slaví 6. narozeniny! | Pozvánka na oslavu – Téma Huntrix</title>
+  <meta name="description" content="Zvu tě na mojí oslavu 6. narozenin! Sobota 30. 1. 2027 od 14:00 do 17:00 v Herničce Palmička v Příbrami. Téma: Huntrix.">
+
+  <!-- Open Graph náhled pro sdílení na WhatsApp / Messenger -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:url" content="https://blackmango.cz/zorkyoslava/">
+  <meta property="og:title" content="Zorka slaví 6. narozeniny! 🎉 | Téma: Huntrix">
+  <meta property="og:description" content="Zvu tě na mojí oslavu narozenin! Sobota 30. 1. 2027 od 14:00 do 17:00 v Herničce Palmička v Příbrami.">
+  <meta property="og:image" content="https://blackmango.cz/zorkyoslava/assets/pozvanka-preview.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="../assets/global/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Plátno pro narozeninové konfety -->
+  <canvas id="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Jemná vrstva disco odlesků (aktivuje se kliknutím na disco kouli) -->
+  <div id="disco-overlay" class="disco-overlay" aria-hidden="true"></div>
+
+  <!-- Horní navigace -->
+  <header class="top-nav">
+    <div class="nav-inner">
+      <a href="#uvod" class="brand-badge">
+        <span class="brand-star">★</span>
+        <span>Zorka • 6 let</span>
+      </a>
+      <nav class="nav-links" aria-label="Hlavní navigace">
+        <a href="#kdy-kde">Kdy &amp; Kde</a>
+        <a href="#huntrix">Téma Huntrix</a>
+        <a href="#pozvanka">Pozvánka</a>
+        <a href="#rsvp" class="nav-cta">Potvrdit účast</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SEKCE – živá koláž podle pozvánky -->
+    <section id="uvod" class="hero">
+      <!-- Dekorace v rozích (přímo podle grafiky pozvánky) -->
+      <div class="hero-decorations" aria-hidden="true">
+        <!-- Stříbrná disco koule vlevo nahoře -->
+        <button type="button" class="deco-disco-silver interactive-deco" data-action="disco" title="Klikni pro disco konfety!">
+          <svg viewBox="0 0 220 220" width="220" height="220">
+            <defs>
+              <radialGradient id="silverBallGrad" cx="38%" cy="32%" r="65%">
+                <stop offset="0%" stop-color="#ffffff"/>
+                <stop offset="35%" stop-color="#e5e9f0"/>
+                <stop offset="70%" stop-color="#a8b0bd"/>
+                <stop offset="100%" stop-color="#5d6470"/>
+              </radialGradient>
+              <clipPath id="silverClip">
+                <circle cx="110" cy="110" r="102"/>
+              </clipPath>
+            </defs>
+            <circle cx="110" cy="110" r="102" fill="url(#silverBallGrad)" stroke="#7b8390" stroke-width="2"/>
+            <g clip-path="url(#silverClip)" stroke="rgba(70,76,88,0.45)" stroke-width="1.3" fill="none">
+              <!-- Horizontální pásy zrcátek -->
+              <path d="M5,35 Q110,50 215,35"/>
+              <path d="M5,58 Q110,74 215,58"/>
+              <path d="M5,83 Q110,98 215,83"/>
+              <path d="M5,110 Q110,122 215,110"/>
+              <path d="M5,137 Q110,147 215,137"/>
+              <path d="M5,163 Q110,170 215,163"/>
+              <path d="M5,187 Q110,192 215,187"/>
+              <!-- Vertikální linie zrcátek -->
+              <path d="M110,8 L110,212"/>
+              <path d="M110,8 Q82,110 110,212"/>
+              <path d="M110,8 Q138,110 110,212"/>
+              <path d="M110,8 Q52,110 110,212"/>
+              <path d="M110,8 Q168,110 110,212"/>
+              <path d="M110,8 Q24,110 110,212"/>
+              <path d="M110,8 Q196,110 110,212"/>
+              <!-- Odlesky zrcátek -->
+              <rect x="65" y="48" width="16" height="16" fill="rgba(255,255,255,0.85)" stroke="none"/>
+              <rect x="92" y="72" width="15" height="17" fill="rgba(255,255,255,0.9)" stroke="none"/>
+              <rect x="130" y="96" width="16" height="17" fill="rgba(255,255,255,0.7)" stroke="none"/>
+              <rect x="44" y="95" width="14" height="16" fill="rgba(255,255,255,0.75)" stroke="none"/>
+              <rect x="75" y="128" width="16" height="16" fill="rgba(255,255,255,0.6)" stroke="none"/>
+              <rect x="148" y="60" width="13" height="14" fill="rgba(255,255,255,0.55)" stroke="none"/>
+            </g>
+            <!-- Jiskry -->
+            <path class="sparkle" d="M72,56 L75,46 L78,56 L88,59 L78,62 L75,72 L72,62 L62,59 Z" fill="#ffffff"/>
+            <path class="sparkle sparkle-delay" d="M145,102 L147,95 L149,102 L156,104 L149,106 L147,113 L145,106 L138,104 Z" fill="#ffffff"/>
+          </svg>
+        </button>
+
+        <!-- Ručně kreslená černá girlanda (přesně podle pozvánky) -->
+        <svg class="deco-garland" viewBox="0 0 420 155" width="420" height="155">
+          <!-- Šňůra -->
+          <path d="M -5 92 Q 165 86 385 4" fill="none" stroke="#181615" stroke-width="5.5" stroke-linecap="round"/>
+          <!-- Vlaječka 1: obdélník s puntíky -->
+          <g transform="translate(22,88) rotate(-3)">
+            <path d="M2,2 L68,0 L65,60 L4,62 Z" fill="none" stroke="#181615" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="24" cy="22" r="9" fill="none" stroke="#181615" stroke-width="4"/>
+            <circle cx="48" cy="34" r="6" fill="none" stroke="#181615" stroke-width="3.8"/>
+            <circle cx="26" cy="48" r="7" fill="none" stroke="#181615" stroke-width="3.8"/>
+          </g>
+          <!-- Vlaječka 2: trojúhelník s pruhy -->
+          <g transform="translate(115,78) rotate(-8)">
+            <path d="M2,2 L58,0 L29,58 Z" fill="none" stroke="#181615" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M16,2 L26,46 M35,2 L29,48 M46,2 L32,42" stroke="#181615" stroke-width="3.5" stroke-linecap="round"/>
+          </g>
+          <!-- Vlaječka 3: obdélník s hvězdičkami -->
+          <g transform="translate(200,56) rotate(-15)">
+            <path d="M2,2 L56,0 L58,56 L4,60 Z" fill="none" stroke="#181615" stroke-width="4.5" stroke-linejoin="round"/>
+            <path d="M23,14 L26,23 L35,24 L27,29 L29,37 L22,32 L15,36 L18,28 L12,23 L20,22 Z" fill="#181615"/>
+            <path d="M40,34 L42,41 L49,42 L43,46 L45,52 L39,48 L34,51 L36,45 L31,41 L38,40 Z" fill="#181615"/>
+          </g>
+          <!-- Vlaječka 4: trojúhelník s tečkami -->
+          <g transform="translate(285,32) rotate(-22)">
+            <path d="M2,2 L62,0 L35,58 Z" fill="none" stroke="#181615" stroke-width="4.5" stroke-linejoin="round"/>
+            <circle cx="24" cy="18" r="4" fill="#181615"/>
+            <circle cx="43" cy="15" r="4" fill="#181615"/>
+            <circle cx="34" cy="36" r="3.8" fill="#181615"/>
+          </g>
+        </svg>
+
+        <!-- Růžová disco koule vpravo nahoře -->
+        <button type="button" class="deco-disco-pink interactive-deco" data-action="disco" title="Klikni pro disco režim!">
+          <svg viewBox="0 0 210 210" width="210" height="210">
+            <defs>
+              <radialGradient id="pinkBallGrad" cx="35%" cy="30%" r="68%">
+                <stop offset="0%" stop-color="#fff0f7"/>
+                <stop offset="35%" stop-color="#f3a6cb"/>
+                <stop offset="72%" stop-color="#be6694"/>
+                <stop offset="100%" stop-color="#69334f"/>
+              </radialGradient>
+              <clipPath id="pinkClip">
+                <circle cx="105" cy="105" r="97"/>
+              </clipPath>
+            </defs>
+            <circle cx="105" cy="105" r="97" fill="url(#pinkBallGrad)" stroke="#9a4b73" stroke-width="2"/>
+            <g clip-path="url(#pinkClip)" stroke="rgba(95,35,66,0.4)" stroke-width="1.3" fill="none">
+              <path d="M5,35 Q105,50 205,35"/>
+              <path d="M5,60 Q105,74 205,60"/>
+              <path d="M5,85 Q105,98 205,85"/>
+              <path d="M5,112 Q105,122 205,112"/>
+              <path d="M5,139 Q105,148 205,139"/>
+              <path d="M5,165 Q105,172 205,165"/>
+              <path d="M105,8 L105,202"/>
+              <path d="M105,8 Q75,105 105,202"/>
+              <path d="M105,8 Q135,105 105,202"/>
+              <path d="M105,8 Q45,105 105,202"/>
+              <path d="M105,8 Q165,105 105,202"/>
+              <rect x="52" y="52" width="15" height="15" fill="rgba(255,255,255,0.8)" stroke="none"/>
+              <rect x="85" y="78" width="14" height="15" fill="rgba(255,255,255,0.85)" stroke="none"/>
+              <rect x="122" y="102" width="15" height="15" fill="rgba(255,255,255,0.65)" stroke="none"/>
+            </g>
+            <path class="sparkle" d="M60,58 L62,49 L64,58 L73,60 L64,62 L62,71 L60,62 L51,60 Z" fill="#ffffff"/>
+          </svg>
+        </button>
+
+        <!-- Halftone megafon samolepka (přímo z pozvánky) -->
+        <div class="deco-megaphone">
+          <svg viewBox="0 0 180 190" width="165" height="175">
+            <defs>
+              <pattern id="halftoneDots" width="6" height="6" patternUnits="userSpaceOnUse">
+                <circle cx="3" cy="3" r="1.7" fill="#181615"/>
+              </pattern>
+            </defs>
+            <!-- Bílý samolepkový obrys -->
+            <g transform="rotate(-12 90 95)">
+              <path d="M32,48 C28,15 62,15 76,34 L138,44 C150,46 154,60 152,78 C150,94 142,102 132,102 L114,104 L126,162 C128,171 120,176 112,174 L96,170 C89,168 85,162 84,154 L76,108 L44,100 C28,96 22,74 32,48 Z"
+                    fill="#ffffff" stroke="#ffffff" stroke-width="14" stroke-linejoin="round"/>
+              <!-- Tělo megafonu -->
+              <ellipse cx="48" cy="70" rx="22" ry="38" fill="#181615"/>
+              <ellipse cx="52" cy="70" rx="14" ry="28" fill="url(#halftoneDots)"/>
+              <ellipse cx="52" cy="70" rx="14" ry="28" fill="none" stroke="#181615" stroke-width="3"/>
+              <path d="M54,34 L138,48 C148,50 150,88 136,96 L56,104 Z" fill="url(#halftoneDots)" stroke="#181615" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M68,46 L136,56 C142,60 142,74 134,78 L70,74 Z" fill="#181615" opacity="0.88"/>
+              <!-- Rukojeť -->
+              <path d="M84,101 L108,100 L122,162 C123,167 118,170 112,169 L98,165 C93,164 90,160 89,154 Z" fill="url(#halftoneDots)" stroke="#181615" stroke-width="3.5" stroke-linejoin="round"/>
+              <path d="M96,105 L106,104 L116,154 L106,156 Z" fill="#181615" opacity="0.78"/>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Fialové a konfetové balónky vpravo -->
+        <div class="deco-balloons">
+          <button type="button" class="balloon-item b-1" data-action="pop" title="Klikni na balónek!">
+            <svg viewBox="0 0 90 150" width="84" height="140">
+              <defs>
+                <radialGradient id="purpleB1" cx="35%" cy="30%" r="68%">
+                  <stop offset="0%" stop-color="#f3e8ff"/>
+                  <stop offset="30%" stop-color="#b497e7"/>
+                  <stop offset="72%" stop-color="#7c56bd"/>
+                  <stop offset="100%" stop-color="#4e2e87"/>
+                </radialGradient>
+              </defs>
+              <path d="M45,98 Q52,115 41,126 Q50,136 44,148" fill="none" stroke="#8565bd" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="45" cy="48" rx="34" ry="43" fill="url(#purpleB1)"/>
+              <polygon points="41,91 49,91 45,98" fill="#6d47ad"/>
+              <ellipse cx="32" cy="30" rx="8" ry="15" transform="rotate(-22 32 30)" fill="rgba(255,255,255,0.55)"/>
+            </svg>
+          </button>
+
+          <button type="button" class="balloon-item b-2" data-action="pop" title="Klikni na konfetový balónek!">
+            <svg viewBox="0 0 90 150" width="76" height="128">
+              <defs>
+                <radialGradient id="confettiB" cx="35%" cy="28%" r="70%">
+                  <stop offset="0%" stop-color="rgba(255,255,255,0.85)"/>
+                  <stop offset="55%" stop-color="rgba(232,226,245,0.55)"/>
+                  <stop offset="100%" stop-color="rgba(168,155,198,0.45)"/>
+                </radialGradient>
+              </defs>
+              <path d="M45,96 Q38,113 48,125 Q40,136 46,148" fill="none" stroke="#9678c9" stroke-width="1.8" stroke-linecap="round"/>
+              <ellipse cx="45" cy="48" rx="33" ry="42" fill="url(#confettiB)" stroke="rgba(255,255,255,0.8)" stroke-width="1.5"/>
+              <polygon points="41,90 49,90 45,96" fill="rgba(180,165,210,0.8)"/>
+              <!-- Konfety uvnitř -->
+              <circle cx="30" cy="45" r="3" fill="#9f7aea"/>
+              <circle cx="52" cy="36" r="2.8" fill="#c4b5fd"/>
+              <circle cx="42" cy="58" r="3.4" fill="#805ad5"/>
+              <circle cx="58" cy="60" r="2.5" fill="#e9d8fd"/>
+              <circle cx="35" cy="70" r="2.8" fill="#a78bfa"/>
+              <circle cx="50" cy="74" r="3.1" fill="#9f7aea"/>
+              <circle cx="25" cy="58" r="2.2" fill="#ffffff"/>
+              <circle cx="62" cy="46" r="2.6" fill="#a78bfa"/>
+              <ellipse cx="32" cy="29" rx="7" ry="13" transform="rotate(-22 32 29)" fill="rgba(255,255,255,0.75)"/>
+            </svg>
+          </button>
+
+          <button type="button" class="balloon-item b-3" data-action="pop" title="Klikni na balónek!">
+            <svg viewBox="0 0 90 150" width="74" height="124">
+              <path d="M45,98 Q53,115 42,126 Q51,137 45,148" fill="none" stroke="#8565bd" stroke-width="2" stroke-linecap="round"/>
+              <ellipse cx="45" cy="48" rx="33" ry="42" fill="url(#purpleB1)"/>
+              <polygon points="41,90 49,90 45,97" fill="#6d47ad"/>
+              <ellipse cx="32" cy="30" rx="7" ry="14" transform="rotate(-22 32 30)" fill="rgba(255,255,255,0.55)"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <!-- Hlavní obsah Hero -->
+      <div class="hero-content">
+        <div class="hero-top-grid">
+          <!-- Růžový metalický balónek "6" -->
+          <button type="button" class="foil-six-btn" data-action="confetti" title="Slavíme 6! Klikni pro konfety">
+            <svg class="foil-six-svg" viewBox="0 0 180 215" width="165" height="196" aria-label="Růžový narozeninový balónek číslo 6">
+              <defs>
+                <linearGradient id="foilPink" x1="15%" y1="5%" x2="85%" y2="95%">
+                  <stop offset="0%" stop-color="#ffd1e6"/>
+                  <stop offset="22%" stop-color="#f05697"/>
+                  <stop offset="50%" stop-color="#ff9ac4"/>
+                  <stop offset="78%" stop-color="#cf2d72"/>
+                  <stop offset="100%" stop-color="#9e1953"/>
+                </linearGradient>
+                <filter id="foilShadow" x="-15%" y="-10%" width="130%" height="130%">
+                  <feDropShadow dx="4" dy="10" stdDeviation="6" flood-color="#5e2a42" flood-opacity="0.28"/>
+                </filter>
+              </defs>
+              <g filter="url(#foilShadow)">
+                <!-- Tvar číslice 6 -->
+                <path d="M128,42 C110,16 66,18 42,46 C18,74 16,126 30,160 C44,194 82,204 114,194 C148,184 166,154 162,122 C158,92 132,74 100,76 C84,77 70,84 62,94 C64,74 74,56 92,50 C104,46 112,50 118,58 C126,68 140,58 128,42 Z M96,158 C80,158 68,148 68,134 C68,120 80,110 96,110 C112,110 124,120 124,134 C124,148 112,158 96,158 Z"
+                      fill="url(#foilPink)" stroke="#ffffff" stroke-width="2.5" stroke-opacity="0.65"/>
+                <!-- Kovové odlesky fólie -->
+                <path d="M46,60 C58,40 84,30 108,34" fill="none" stroke="rgba(255,255,255,0.85)" stroke-width="7" stroke-linecap="round"/>
+                <path d="M36,100 C33,124 38,148 48,166" fill="none" stroke="rgba(255,255,255,0.55)" stroke-width="6" stroke-linecap="round"/>
+                <path d="M138,108 C148,124 146,146 134,162" fill="none" stroke="rgba(255,255,255,0.6)" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="115" cy="40" r="4" fill="#ffffff" opacity="0.9"/>
+              </g>
+            </svg>
+            <span class="foil-hint">Klikni na 6! ✨</span>
+          </button>
+
+          <!-- Polaroid s originální fotkou Zorky z pozvánky -->
+          <div class="polaroid-wrap">
+            <div class="washi-tape washi-pink" aria-hidden="true"></div>
+            <figure class="polaroid-card">
+              <div class="polaroid-photo">
+                <img src="assets/zorka-portrait.jpg" alt="Oslavenkyně Zorka v růžové třpytivé narozeninové čepičce" width="395" height="650">
+              </div>
+              <figcaption class="polaroid-caption">Oslavenkyně Zorka ★</figcaption>
+            </figure>
+            <!-- Růžové třpytivé hvězdičky z pozvánky -->
+            <svg class="glitter-star star-1" viewBox="0 0 50 50" width="42" height="42" aria-hidden="true">
+              <path d="M25,3 L31,17 L46,19 L35,29 L38,44 L25,37 L12,44 L15,29 L4,19 L19,17 Z" fill="#e56b9d" stroke="#f9b5d0" stroke-width="2"/>
+            </svg>
+            <svg class="glitter-star star-2" viewBox="0 0 50 50" width="32" height="32" aria-hidden="true">
+              <path d="M25,3 L31,17 L46,19 L35,29 L38,44 L25,37 L12,44 L15,29 L4,19 L19,17 Z" fill="#d94f89" stroke="#fbc8dd" stroke-width="2"/>
+            </svg>
+          </div>
+        </div>
+
+        <!-- Čtverečkovaný papír s hlavním nápisem z pozvánky -->
+        <div class="grid-note hero-note">
+          <div class="washi-tape washi-purple washi-left" aria-hidden="true"></div>
+          <div class="washi-tape washi-pink washi-right" aria-hidden="true"></div>
+          <p class="hero-kicker">Sobota 30. 1. 2027 • 14:00 – 17:00 • Příbram</p>
+          <h1 class="hand-title">
+            Zvu tě na mojí<br>
+            oslavu narozenin<br>
+            <span class="zorka-name">ZORKA</span>
+          </h1>
+          <div class="theme-pill">
+            <span>🎤 Téma: <strong>Huntrix</strong></span>
+            <span>✨ Slavíme 6 let!</span>
+          </div>
+        </div>
+
+        <!-- Živý odpočet do oslavy -->
+        <div class="countdown-box" aria-label="Odpočet do začátku oslavy">
+          <p class="countdown-label" id="countdown-label">Do začátku oslavy zbývá:</p>
+          <div class="countdown-grid" id="countdown-grid">
+            <div class="count-card">
+              <span class="count-num" id="cd-days">--</span>
+              <span class="count-unit">dní</span>
+            </div>
+            <div class="count-card">
+              <span class="count-num" id="cd-hours">--</span>
+              <span class="count-unit">hodin</span>
+            </div>
+            <div class="count-card">
+              <span class="count-num" id="cd-mins">--</span>
+              <span class="count-unit">minut</span>
+            </div>
+            <div class="count-card">
+              <span class="count-num" id="cd-secs">--</span>
+              <span class="count-unit">sekund</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hlavní akční tlačítka -->
+        <div class="hero-actions">
+          <a href="#rsvp" class="btn btn-primary">
+            <span>💌 Potvrdit účast</span>
+          </a>
+          <button type="button" class="btn btn-secondary" data-action="confetti">
+            <span>🎉 Spustit konfety</span>
+          </button>
+          <button type="button" class="btn btn-ghost" id="open-lightbox-hero">
+            <span>🖼️ Originál pozvánky</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE KDY A KDE -->
+    <section id="kdy-kde" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="sticker-tag">📍 Důležité informace</span>
+          <h2>Kdy a kde se potkáme?</h2>
+        </div>
+
+        <div class="info-grid">
+          <!-- Karta KDY -->
+          <article class="grid-note info-card tilt-left">
+            <div class="washi-tape washi-pink" aria-hidden="true"></div>
+            <div class="info-icon" aria-hidden="true">🗓️</div>
+            <h3>Kdy slavíme?</h3>
+            <p class="info-big">Sobota 30. 1. 2027</p>
+            <p class="info-time">od <strong>14:00 – 17:00</strong></p>
+            <p class="info-desc">
+              Přijďte klidně pár minut před čtrnáctou, ať můžeme rovnou odstartovat narozeninovou párty, hudbu a hry!
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-small btn-primary" id="download-ics">
+                📥 Přidat do kalendáře (.ics)
+              </button>
+              <a class="btn btn-small btn-outline"
+                 href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Oslava+6.+narozenin+Zorky+(T%C3%A9ma+Huntrix)&dates=20270130T130000Z/20270130T160000Z&details=Zvu+t%C4%9B+na+moj%C3%AD+oslavu+narozenin!+T%C3%A9ma%3A+Huntrix.+Pros%C3%ADme+o+potvrzen%C3%AD+%C3%BA%C4%8Dasti+na+tel.+739+30+40+43+nebo+vohankova.alena%40gmail.com.&location=Herni%C4%8Dka+Palmi%C4%8Dka%2C+%C5%A0pit%C3%A1lsk%C3%A1+331%2C+P%C5%99%C3%ADbram"
+                 target="_blank" rel="noopener noreferrer">
+                📅 Google Kalendář
+              </a>
+            </div>
+          </article>
+
+          <!-- Karta KDE -->
+          <article class="grid-note info-card tilt-right">
+            <div class="washi-tape washi-purple" aria-hidden="true"></div>
+            <div class="info-icon" aria-hidden="true">🌴</div>
+            <h3>Kde oslava bude?</h3>
+            <p class="info-big">Hernička Palmička</p>
+            <p class="info-time">Špitálská 331, Příbram</p>
+            <p class="info-desc">
+              Spousta místa na hraní, dovádění i oslavu s kamarády. Nezapomeňte dětem přibalit pohodlné oblečení (a ponožky / přezůvky do herničky).
+            </p>
+            <div class="card-actions">
+              <a class="btn btn-small btn-primary"
+                 href="https://mapy.cz/zakladni?q=%C5%A0pit%C3%A1lsk%C3%A1+331%2C+P%C5%99%C3%ADbram"
+                 target="_blank" rel="noopener noreferrer">
+                🗺️ Otevřít v Mapy.cz
+              </a>
+              <a class="btn btn-small btn-outline"
+                 href="https://www.google.com/maps/search/?api=1&query=Herni%C4%8Dka+Palmi%C4%8Dka+%C5%A0pit%C3%A1lsk%C3%A1+331+P%C5%99%C3%ADbram"
+                 target="_blank" rel="noopener noreferrer">
+                📍 Google Maps
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Vložená mapa -->
+        <div class="map-frame-card">
+          <div class="map-header">
+            <span>📍 Hernička Palmička — Špitálská 331, Příbram</span>
+          </div>
+          <iframe
+            title="Mapa – Hernička Palmička, Špitálská 331, Příbram"
+            src="https://www.google.com/maps?q=%C5%A0pit%C3%A1lsk%C3%A1+331,+P%C5%99%C3%ADbram&output=embed"
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade">
+          </iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE TÉMA: HUNTRIX -->
+    <section id="huntrix" class="section">
+      <div class="container">
+        <div class="huntrix-banner">
+          <div class="huntrix-text">
+            <span class="sticker-tag sticker-dark">🎤 Speciální téma oslavy</span>
+            <h2>Téma: Huntrix! ✨</h2>
+            <p class="huntrix-lead">
+              Připravte se na hvězdnou narozeninovou show! Oslava se ponese ve stylu oblíbené skupiny <strong>Huntrix</strong> — plná hudby, tance, třpytek, disco koulí a skvělé nálady.
+            </p>
+
+            <div class="huntrix-highlights">
+              <div class="highlight-chip">
+                <span class="chip-emoji">👗</span>
+                <div>
+                  <strong>Co na sebe?</strong>
+                  <p>Růžová, fialová, bílá, zlatá, třpytky nebo hvězdný pop-star outfit — ale úplně stačí i pohodlné oblečení na hraní!</p>
+                </div>
+              </div>
+              <div class="highlight-chip">
+                <span class="chip-emoji">🪩</span>
+                <div>
+                  <strong>Disco &amp; písničky</strong>
+                  <p>Zatančíme si na oblíbené hity, roztočíme disco atmosféru a užijeme si parádní narozeninové odpoledne.</p>
+                </div>
+              </div>
+              <div class="highlight-chip">
+                <span class="chip-emoji">🎂</span>
+                <div>
+                  <strong>Dort, hry &amp; herna</strong>
+                  <p>Čeká nás narozeninový dort, občerstvení, soutěže a volné řádění v celé Herničce Palmička.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="huntrix-visual">
+            <div class="huntrix-card">
+              <div class="washi-tape washi-purple" aria-hidden="true"></div>
+              <img src="assets/huntrix-trio.jpg" alt="Postavičky Huntrix z narozeninové pozvánky" width="505" height="480" loading="lazy">
+              <div class="huntrix-badge">Téma: Huntrix ★</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE POTVRZENÍ ÚČASTI (RSVP) -->
+    <section id="rsvp" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="sticker-tag">📣 Dejte nám vědět</span>
+          <h2>Prosíme o potvrzení účasti</h2>
+          <p class="section-sub">Vyplňte krátký formulář – odpověď se nám rovnou uloží do seznamu hostů. Nebo nám klidně napište či zavolejte.</p>
+        </div>
+
+        <div class="rsvp-layout">
+          <!-- Formulář na čtverečkovaném papíru -->
+          <div class="grid-note rsvp-form-card">
+            <div class="washi-tape washi-pink" aria-hidden="true"></div>
+            <form id="rsvp-form" novalidate>
+              <!-- Skryté honeypot pole proti spam botům -->
+              <input type="text" name="website" id="hp-website" class="hp-field" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+              <div class="form-group">
+                <label for="guest-name">Jméno kamaráda / kamarádky *</label>
+                <input type="text" id="guest-name" name="guestName" placeholder="Např. Eliška Nováková" required>
+              </div>
+
+              <div class="form-group">
+                <span class="field-label">Přijdete na oslavu? *</span>
+                <div class="attendance-options">
+                  <label class="choice-pill">
+                    <input type="radio" name="attending" value="ano" checked>
+                    <span>🎉 Jasně, moc se těšíme!</span>
+                  </label>
+                  <label class="choice-pill">
+                    <input type="radio" name="attending" value="ne">
+                    <span>😢 Bohužel nemůžeme</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="form-row" id="guest-counts-row">
+                <div class="form-group">
+                  <label for="kids-count">Počet dětí</label>
+                  <select id="kids-count" name="kidsCount">
+                    <option value="1" selected>1 dítě</option>
+                    <option value="2">2 děti</option>
+                    <option value="3">3 děti</option>
+                    <option value="4">4 děti</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="adults-count">Doprovod (dospělí)</label>
+                  <select id="adults-count" name="adultsCount">
+                    <option value="0">Bez doprovodu (jen vyzvednutí)</option>
+                    <option value="1" selected>1 dospělý</option>
+                    <option value="2">2 dospělí</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="guest-note">Alergie, stravovací omezení nebo vzkaz pro Zorku</label>
+                <textarea id="guest-note" name="guestNote" rows="3" placeholder="Např. bez ořechů, už se moc těšíme na Huntrix párty!"></textarea>
+              </div>
+
+              <p id="rsvp-error" class="form-error hidden" role="alert"></p>
+
+              <button type="submit" id="rsvp-submit-btn" class="btn btn-primary btn-full">
+                ✨ Odeslat potvrzení účasti
+              </button>
+            </form>
+
+            <!-- Výsledek po odeslání formuláře -->
+            <div id="rsvp-result" class="rsvp-result hidden" aria-live="polite">
+              <div class="result-badge" id="result-badge">🎉 Potvrzení uloženo!</div>
+              <p class="result-intro" id="result-intro">Děkujeme! Vaše odpověď je zapsaná v seznamu hostů.</p>
+              <pre id="rsvp-preview-text" class="rsvp-preview-text"></pre>
+              <div id="rsvp-fallback-box" class="rsvp-fallback hidden">
+                <p class="fallback-label">Můžete odpověď rovnou poslat i zprávou:</p>
+                <div class="result-actions">
+                  <a id="send-email-btn" href="#" class="btn btn-primary btn-small">✉️ Odeslat e-mailem</a>
+                  <a id="send-whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-whatsapp btn-small">💬 Poslat na WhatsApp</a>
+                  <a id="send-sms-btn" href="#" class="btn btn-secondary btn-small">📱 Poslat SMS</a>
+                  <button type="button" id="copy-rsvp-btn" class="btn btn-outline btn-small">📋 Zkopírovat text</button>
+                </div>
+              </div>
+              <button type="button" id="edit-rsvp-btn" class="text-link-btn">← Upravit nebo poslat další odpověď</button>
+            </div>
+          </div>
+
+          <!-- Přímé kontakty -->
+          <aside class="contact-card">
+            <div class="washi-tape washi-purple" aria-hidden="true"></div>
+            <h3>Přímý kontakt</h3>
+            <p class="contact-desc">Potřebujete se na cokoliv zeptat nebo potvrdit účast rovnou po telefonu?</p>
+
+            <a href="tel:+420739304043" class="contact-link">
+              <span class="contact-icon">📞</span>
+              <div>
+                <small>Telefon / SMS</small>
+                <strong>739 30 40 43</strong>
+              </div>
+            </a>
+
+            <a href="mailto:vohankova.alena@gmail.com?subject=Potvrzen%C3%AD%20%C3%BA%C4%8Dasti%20%E2%80%93%20Oslava%20Zorky" class="contact-link">
+              <span class="contact-icon">✉️</span>
+              <div>
+                <small>E-mail</small>
+                <strong>vohankova.alena@gmail.com</strong>
+              </div>
+            </a>
+
+            <div class="quick-summary">
+              <h4>Rychlý přehled</h4>
+              <ul>
+                <li><strong>Oslavenkyně:</strong> Zorka (6 let)</li>
+                <li><strong>Datum:</strong> Sobota 30. 1. 2027</li>
+                <li><strong>Čas:</strong> 14:00 – 17:00</li>
+                <li><strong>Místo:</strong> Hernička Palmička, Špitálská 331, Příbram</li>
+                <li><strong>Téma:</strong> Huntrix</li>
+              </ul>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SEKCE ORIGINÁLNÍ POZVÁNKA -->
+    <section id="pozvanka" class="section">
+      <div class="container">
+        <div class="invitation-showcase">
+          <div class="invitation-copy">
+            <span class="sticker-tag">🖨️ Na ledničku nebo do mobilu</span>
+            <h2>Originální pozvánka</h2>
+            <p>
+              Chcete si pozvánku uložit do telefonu nebo vytisknout? Klikněte na obrázek pro zvětšení nebo si stáhněte originál v plné kvalitě.
+            </p>
+            <div class="card-actions">
+              <button type="button" class="btn btn-primary" id="open-lightbox-btn">
+                🔍 Zvětšit pozvánku
+              </button>
+              <a href="zorka%20pozvanka.png" download="Zorka-pozvanka-6-narozeniny.png" class="btn btn-secondary">
+                ⬇️ Stáhnout pozvánku (PNG)
+              </a>
+            </div>
+            <p class="bm-invite-note">
+              Tištěná pozvánka i interaktivní web v jednom stylu od
+              <a href="https://blackmango.cz/?utm_source=zorkyoslava&utm_medium=invite_note" target="_blank" rel="noopener noreferrer">Black Mango</a>.
+            </p>
+          </div>
+
+          <button type="button" class="invitation-thumb-btn" id="open-lightbox-img" aria-label="Zvětšit originální pozvánku">
+            <div class="washi-tape washi-pink" aria-hidden="true"></div>
+            <img src="assets/pozvanka-preview.jpg" alt="Originální pozvánka na 6. narozeniny Zorky" width="800" height="1128" loading="lazy">
+            <span class="zoom-badge">🔍 Zvětšit</span>
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-title">Těší se na tebe <strong>Zorka</strong>! ✨🪩💜</p>
+      <p class="footer-meta">30. 1. 2027 • 14:00 – 17:00 • Hernička Palmička, Špitálská 331, Příbram • Téma: Huntrix</p>
+      <div class="footer-buttons">
+        <button type="button" class="btn btn-small btn-outline" data-action="confetti">🎉 Ještě jedny konfety</button>
+        <button type="button" class="btn btn-small btn-outline" data-action="disco">🪩 Přepnout disco světla</button>
+      </div>
+
+      <!-- Nenásilná vizitka Black Mango -->
+      <aside class="bm-promo-card" aria-label="Vytvořilo studio Black Mango">
+        <div class="bm-promo-brand">
+          <img src="../assets/global/logo-main.webp" alt="Black Mango" class="bm-logo" onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-block';">
+          <span class="bm-logo-fallback">Black Mango</span>
+        </div>
+        <div class="bm-promo-body">
+          <p class="bm-promo-title">Líbí se vám sladěná pozvánka a narozeninový web?</p>
+          <p class="bm-promo-text">
+            V <strong>Black Mango</strong> pro vás připravíme grafiku i web na míru – pro dětské oslavy, svatby i firemní projekty.
+          </p>
+        </div>
+        <a href="https://blackmango.cz/?utm_source=zorkyoslava&utm_medium=footer" target="_blank" rel="noopener noreferrer" class="bm-promo-cta">
+          Mrknout na Black Mango →
+        </a>
+      </aside>
+    </div>
+  </footer>
+
+  <!-- Lightbox pro originální pozvánku -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Originální pozvánka na oslavu Zorky">
+    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Zavřít náhled">✕</button>
+      <img src="zorka%20pozvanka.png" alt="Originální pozvánka na 6. narozeniny Zorky v plném rozlišení">
+      <div class="lightbox-bar">
+        <a href="zorka%20pozvanka.png" download="Zorka-pozvanka-6-narozeniny.png" class="btn btn-small btn-primary">⬇️ Stáhnout PNG</a>
+        <button type="button" class="btn btn-small btn-outline" id="print-invite-btn">🖨️ Vytisknout</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
