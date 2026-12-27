@@ -12,7 +12,7 @@
  *    - Spustit jako: Já
  *    - Kdo má přístup: Kdokoliv
  * 6. Klikni na Nasadit, povol oprávnění (Pokročilé -> Přejít na projekt) a zkopíruj URL webové aplikace.
- * 7. Zkopírovanou URL vlož do souboru zorkyoslava/script.js do konstanty GOOGLE_SCRIPT_URL.
+ * 7. Zkopírovanou URL vlož do souboru zorky-oslava/script.js do konstanty GOOGLE_SCRIPT_URL.
  */
 
 const SHEET_ID = "1opaot7V1VK_6vlmVmdx7oLRQKbF_jMo04Zhs60AYRVs";
