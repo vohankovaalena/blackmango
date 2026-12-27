@@ -3,7 +3,7 @@
 
   // Konfigurace napojení na Google Tabulku (viz google-apps-script.gs)
   const CONFIG = {
-    GOOGLE_SCRIPT_URL: ""
+    GOOGLE_SCRIPT_URL: "https://script.google.com/macros/s/AKfycbzO6Lf0STvRM5RguQQcgnGP0T4sgfuJYiYkvv_2it5jg5oEzut1Mkk2mBi5TTqEDt0aoQ/exec"
   };
 
   // 1. Živý odpočet do začátku oslavy: 30. 1. 2027 14:00 (SEČ / CET)
