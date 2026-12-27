@@ -64,39 +64,103 @@ img {
   z-index: 90;
 }
 
-/* Disco světelný efekt při kliknutí na disco kouli */
+/* Disco světelný efekt při kliknutí na disco kouli nebo tlačítko */
 .disco-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 80;
   opacity: 0;
-  transition: opacity 0.4s ease;
-  background:
-    radial-gradient(circle at 20% 25%, rgba(244, 114, 182, 0.24), transparent 24%),
-    radial-gradient(circle at 80% 30%, rgba(167, 139, 250, 0.26), transparent 26%),
-    radial-gradient(circle at 50% 75%, rgba(255, 255, 255, 0.28), transparent 24%),
-    radial-gradient(circle at 75% 80%, rgba(236, 72, 153, 0.2), transparent 22%);
-  mix-blend-mode: screen;
+  transition: opacity 0.45s ease;
+  overflow: hidden;
+  background: radial-gradient(circle at 50% 50%, rgba(124, 86, 189, 0.14), rgba(223, 72, 136, 0.22));
+}
+
+.disco-overlay::before,
+.disco-overlay::after {
+  content: "";
+  position: absolute;
+  inset: -40%;
+  pointer-events: none;
+}
+
+/* Rotující světelné kužely z disco koule */
+.disco-overlay::before {
+  background: conic-gradient(
+    from 0deg at 50% 35%,
+    rgba(244, 114, 182, 0.28) 0deg 22deg,
+    transparent 22deg 55deg,
+    rgba(167, 139, 250, 0.3) 55deg 78deg,
+    transparent 78deg 115deg,
+    rgba(251, 191, 36, 0.24) 115deg 138deg,
+    transparent 138deg 180deg,
+    rgba(236, 72, 153, 0.26) 180deg 205deg,
+    transparent 205deg 245deg,
+    rgba(139, 92, 246, 0.28) 245deg 270deg,
+    transparent 270deg 315deg,
+    rgba(244, 114, 182, 0.24) 315deg 340deg,
+    transparent 340deg 360deg
+  );
+  animation: discoSpin 11s linear infinite;
+}
+
+/* Pohybující se odlesky (zrcátka disco koule) */
+.disco-overlay::after {
+  background-image:
+    radial-gradient(circle at 18% 24%, rgba(255, 255, 255, 0.9) 0 4px, rgba(244, 114, 182, 0.55) 6px, transparent 18px),
+    radial-gradient(circle at 78% 28%, rgba(255, 255, 255, 0.9) 0 4px, rgba(167, 139, 250, 0.55) 6px, transparent 20px),
+    radial-gradient(circle at 32% 68%, rgba(255, 255, 255, 0.85) 0 3.5px, rgba(236, 72, 153, 0.5) 6px, transparent 18px),
+    radial-gradient(circle at 66% 74%, rgba(255, 255, 255, 0.9) 0 4px, rgba(139, 92, 246, 0.55) 6px, transparent 20px),
+    radial-gradient(circle at 50% 48%, rgba(255, 255, 255, 0.85) 0 3px, rgba(251, 191, 36, 0.48) 6px, transparent 16px),
+    radial-gradient(circle at 86% 62%, rgba(255, 255, 255, 0.85) 0 3.5px, rgba(244, 114, 182, 0.5) 6px, transparent 18px),
+    radial-gradient(circle at 12% 54%, rgba(255, 255, 255, 0.85) 0 3.5px, rgba(167, 139, 250, 0.5) 6px, transparent 18px);
+  background-size: 320px 320px;
+  animation: discoDots 7s ease-in-out infinite alternate;
 }
 
 body.disco-mode .disco-overlay {
   opacity: 1;
-  animation: discoPulse 2.4s ease-in-out infinite alternate;
 }
 
-@keyframes discoPulse {
+body.disco-mode .deco-disco-silver,
+body.disco-mode .deco-disco-pink {
+  animation: discoWobble 1.6s ease-in-out infinite alternate;
+}
+
+body.disco-mode [data-action="disco"].btn {
+  background: linear-gradient(135deg, var(--pink), var(--purple));
+  color: #ffffff;
+  border-color: var(--ink);
+  box-shadow: 0 0 18px rgba(223, 72, 136, 0.55);
+}
+
+@keyframes discoSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes discoDots {
   0% {
-    filter: hue-rotate(0deg) brightness(1);
-    transform: scale(1);
+    transform: translate(-3%, -2%) scale(1);
   }
   50% {
-    filter: hue-rotate(28deg) brightness(1.12);
-    transform: scale(1.03);
+    transform: translate(3%, 2%) scale(1.06);
   }
   100% {
-    filter: hue-rotate(-22deg) brightness(1.05);
-    transform: scale(1);
+    transform: translate(-2%, 3%) scale(1);
+  }
+}
+
+@keyframes discoWobble {
+  from {
+    transform: rotate(-4deg) scale(1);
+  }
+  to {
+    transform: rotate(4deg) scale(1.04);
   }
 }
 

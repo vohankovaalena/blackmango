@@ -150,8 +150,13 @@
     if (action === "confetti") {
       spawnConfetti(cx, cy, 95);
     } else if (action === "disco") {
-      document.body.classList.toggle("disco-mode");
-      spawnConfetti(cx, cy, 70);
+      const isActive = document.body.classList.toggle("disco-mode");
+      document.querySelectorAll('[data-action="disco"].btn').forEach((btn) => {
+        btn.textContent = isActive ? "🪩 Disco světla: ZAPNUTO" : "🪩 Přepnout disco světla";
+      });
+      if (isActive) {
+        spawnConfetti(cx, cy, 80);
+      }
     } else if (action === "pop") {
       trigger.classList.add("popped");
       spawnConfetti(cx, cy, 45);
