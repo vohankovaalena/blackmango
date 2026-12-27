@@ -20,7 +20,7 @@
   --shadow-sticker: 0 10px 22px rgba(56, 36, 52, 0.16);
 
   --font-hand: "Shantell Sans", cursive, sans-serif;
-  --font-display: "Fredoka", "Nunito", sans-serif;
+  --font-display: "Nunito", system-ui, -apple-system, sans-serif;
   --font-body: "Nunito", system-ui, -apple-system, sans-serif;
 }
 
@@ -1273,17 +1273,17 @@ body.disco-mode .disco-overlay {
 .bm-promo-card {
   margin: 2.4rem auto 0;
   max-width: 820px;
-  background: #0c2320;
-  color: #f5f1eb;
-  border: 2px solid #daa520;
+  background: #f5f1eb;
+  color: #0c2320;
+  border: 2px solid #0c2320;
   border-radius: 16px;
-  padding: 1.35rem 1.6rem;
+  padding: 1.35rem 1.65rem;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 1.25rem;
+  gap: 1.35rem;
   text-align: left;
-  box-shadow: 0 12px 28px rgba(12, 35, 32, 0.2);
+  box-shadow: 6px 6px 0 #daa520;
 }
 
 .bm-promo-brand {
@@ -1293,7 +1293,7 @@ body.disco-mode .disco-overlay {
 }
 
 .bm-logo {
-  height: 36px;
+  height: 48px;
   width: auto;
   object-fit: contain;
 }
@@ -1301,10 +1301,10 @@ body.disco-mode .disco-overlay {
 .bm-logo-fallback {
   display: none;
   font-family: var(--font-display);
-  font-weight: 700;
+  font-weight: 800;
   font-size: 1.2rem;
-  color: #daa520;
-  letter-spacing: 0.03em;
+  color: #0c2320;
+  letter-spacing: 0.02em;
 }
 
 .bm-promo-body {
@@ -1314,15 +1314,15 @@ body.disco-mode .disco-overlay {
 .bm-promo-title {
   margin: 0 0 0.2rem;
   font-family: var(--font-display);
-  font-weight: 600;
-  font-size: 1.02rem;
-  color: #daa520;
+  font-weight: 800;
+  font-size: 1.04rem;
+  color: #0c2320;
 }
 
 .bm-promo-text {
   margin: 0;
-  font-size: 0.92rem;
-  color: rgba(245, 241, 235, 0.9);
+  font-size: 0.93rem;
+  color: #2f423f;
   line-height: 1.45;
 }
 
@@ -1331,18 +1331,20 @@ body.disco-mode .disco-overlay {
   display: inline-flex;
   align-items: center;
   text-decoration: none;
-  background: #daa520;
-  color: #0c2320;
+  background: #0c2320;
+  color: #f5f1eb;
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 0.92rem;
-  padding: 0.65rem 1.15rem;
+  padding: 0.7rem 1.2rem;
   border-radius: 999px;
-  transition: transform 0.18s ease, background 0.18s ease;
+  border: 2px solid #0c2320;
+  transition: transform 0.18s ease, background 0.18s ease, color 0.18s ease;
 }
 
 .bm-promo-cta:hover {
-  background: #e9b93b;
+  background: #daa520;
+  color: #0c2320;
   transform: translateY(-2px);
 }
 
