@@ -384,39 +384,4 @@
   } catch (_) {
     // Ignorovat
   }
-
-  // 5. Lightbox pro originální pozvánku
-  const lightbox = document.getElementById("lightbox");
-  const lightboxBackdrop = document.getElementById("lightbox-backdrop");
-  const lightboxClose = document.getElementById("lightbox-close");
-  const printInviteBtn = document.getElementById("print-invite-btn");
-
-  function openLightbox() {
-    lightbox.classList.remove("hidden");
-    document.body.style.overflow = "hidden";
-  }
-
-  function closeLightbox() {
-    lightbox.classList.add("hidden");
-    document.body.style.overflow = "";
-  }
-
-  ["open-lightbox-hero", "open-lightbox-btn", "open-lightbox-img"].forEach((id) => {
-    const el = document.getElementById(id);
-    if (el) el.addEventListener("click", openLightbox);
-  });
-
-  lightboxBackdrop.addEventListener("click", closeLightbox);
-  lightboxClose.addEventListener("click", closeLightbox);
-  document.addEventListener("keydown", (e) => {
-    if (e.key === "Escape" && !lightbox.classList.contains("hidden")) {
-      closeLightbox();
-    }
-  });
-
-  if (printInviteBtn) {
-    printInviteBtn.addEventListener("click", () => {
-      window.print();
-    });
-  }
 })();

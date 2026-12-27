@@ -796,120 +796,43 @@ body.disco-mode .disco-overlay {
   display: block;
 }
 
-/* TÉMA HUNTRIX */
-.huntrix-banner {
+/* RSVP SEKCE s Huntrix pozadím */
+.rsvp-huntrix-wrap {
   background: linear-gradient(135deg, #2a183b 0%, #4d2268 48%, #9b2c6d 100%);
-  color: #ffffff;
   border: 3px solid var(--ink);
-  border-radius: 22px;
-  padding: 2.5rem;
+  border-radius: 24px;
+  padding: 2.75rem 2.25rem;
   box-shadow: 8px 8px 0 var(--ink);
-  display: grid;
-  grid-template-columns: 1.2fr 0.85fr;
-  gap: 2.2rem;
-  align-items: center;
   position: relative;
   overflow: hidden;
 }
 
-.huntrix-banner::before {
+.rsvp-huntrix-wrap::before {
   content: "";
   position: absolute;
   inset: 0;
   background-image:
-    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.14) 0 2px, transparent 3px),
+    radial-gradient(circle at 12% 20%, rgba(255, 255, 255, 0.16) 0 2px, transparent 3px),
     radial-gradient(circle at 82% 18%, rgba(244, 114, 182, 0.35) 0 3px, transparent 4px),
-    radial-gradient(circle at 46% 84%, rgba(167, 139, 250, 0.3) 0 2.5px, transparent 3.5px);
+    radial-gradient(circle at 46% 84%, rgba(167, 139, 250, 0.32) 0 2.5px, transparent 3.5px);
   background-size: 160px 160px;
   pointer-events: none;
 }
 
-.huntrix-text {
+.rsvp-header,
+.rsvp-layout {
   position: relative;
   z-index: 2;
 }
 
-.huntrix-text h2 {
-  font-family: var(--font-hand);
-  font-size: clamp(2rem, 4vw, 2.8rem);
-  margin: 0.8rem 0 0.75rem;
-  color: #fff;
+.rsvp-header h2 {
+  color: #ffffff;
 }
 
-.huntrix-lead {
-  margin: 0 0 1.5rem;
-  font-size: 1.08rem;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.huntrix-highlights {
-  display: grid;
-  gap: 0.9rem;
-}
-
-.highlight-chip {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.85rem;
-  background: rgba(255, 255, 255, 0.12);
-  border: 1.5px solid rgba(255, 255, 255, 0.25);
-  border-radius: 14px;
-  padding: 0.85rem 1rem;
-  backdrop-filter: blur(4px);
-}
-
-.chip-emoji {
-  font-size: 1.6rem;
-  line-height: 1.2;
-}
-
-.highlight-chip strong {
-  display: block;
-  font-family: var(--font-display);
-  font-size: 1.03rem;
-  margin-bottom: 0.15rem;
-}
-
-.highlight-chip p {
-  margin: 0;
-  font-size: 0.94rem;
+.rsvp-header .section-sub {
   color: rgba(255, 255, 255, 0.88);
 }
 
-.huntrix-visual {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  justify-content: center;
-}
-
-.huntrix-card {
-  position: relative;
-  background: #fff;
-  padding: 12px 12px 18px;
-  border-radius: 12px;
-  border: 2px solid var(--ink);
-  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.35);
-  transform: rotate(2.5deg);
-  max-width: 340px;
-}
-
-.huntrix-card img {
-  border-radius: 6px;
-  width: 100%;
-  height: auto;
-}
-
-.huntrix-badge {
-  margin-top: 10px;
-  text-align: center;
-  font-family: var(--font-hand);
-  font-weight: 700;
-  font-size: 1.15rem;
-  color: var(--purple-dark);
-}
-
-/* RSVP SEKCE */
 .rsvp-layout {
   display: grid;
   grid-template-columns: 1.35fr 0.85fr;
@@ -1433,14 +1356,12 @@ body.disco-mode .disco-overlay {
     transform: scale(0.75);
   }
 
-  .huntrix-banner,
-  .rsvp-layout,
-  .invitation-showcase {
+  .rsvp-layout {
     grid-template-columns: 1fr;
   }
 
-  .huntrix-banner {
-    padding: 1.8rem;
+  .rsvp-huntrix-wrap {
+    padding: 1.85rem 1.35rem;
   }
 }
 

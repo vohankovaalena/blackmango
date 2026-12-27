@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800&family=Shantell+Sans:ital,wght@0,400;0,600;0,700;1,500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css?v=2">
+  <link rel="stylesheet" href="styles.css?v=3">
 </head>
 <body>
   <!-- Plátno pro narozeninové konfety -->
@@ -38,8 +38,6 @@
       </a>
       <nav class="nav-links" aria-label="Hlavní navigace">
         <a href="#kdy-kde">Kdy &amp; Kde</a>
-        <a href="#huntrix">Téma Huntrix</a>
-        <a href="#pozvanka">Pozvánka</a>
         <a href="#rsvp" class="nav-cta">Potvrdit účast</a>
       </nav>
     </div>
@@ -340,9 +338,6 @@
           <button type="button" class="btn btn-secondary" data-action="confetti">
             <span>🎉 Spustit konfety</span>
           </button>
-          <button type="button" class="btn btn-ghost" id="open-lightbox-hero">
-            <span>🖼️ Originál pozvánky</span>
-          </button>
         </div>
       </div>
     </section>
@@ -418,63 +413,17 @@
       </div>
     </section>
 
-    <!-- SEKCE TÉMA: HUNTRIX -->
-    <section id="huntrix" class="section">
-      <div class="container">
-        <div class="huntrix-banner">
-          <div class="huntrix-text">
-            <span class="sticker-tag sticker-dark">🎤 Speciální téma oslavy</span>
-            <h2>Téma: Huntrix! ✨</h2>
-            <p class="huntrix-lead">
-              Připravte se na hvězdnou narozeninovou show! Oslava se ponese ve stylu oblíbené skupiny <strong>Huntrix</strong> — plná hudby, tance, třpytek, disco koulí a skvělé nálady.
-            </p>
-
-            <div class="huntrix-highlights">
-              <div class="highlight-chip">
-                <span class="chip-emoji">👗</span>
-                <div>
-                  <strong>Co na sebe?</strong>
-                  <p>Růžová, fialová, bílá, zlatá, třpytky nebo hvězdný pop-star outfit — ale úplně stačí i pohodlné oblečení na hraní!</p>
-                </div>
-              </div>
-              <div class="highlight-chip">
-                <span class="chip-emoji">🪩</span>
-                <div>
-                  <strong>Disco &amp; písničky</strong>
-                  <p>Zatančíme si na oblíbené hity, roztočíme disco atmosféru a užijeme si parádní narozeninové odpoledne.</p>
-                </div>
-              </div>
-              <div class="highlight-chip">
-                <span class="chip-emoji">🎂</span>
-                <div>
-                  <strong>Dort, hry &amp; herna</strong>
-                  <p>Čeká nás narozeninový dort, občerstvení, soutěže a volné řádění v celé Herničce Palmička.</p>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="huntrix-visual">
-            <div class="huntrix-card">
-              <div class="washi-tape washi-purple" aria-hidden="true"></div>
-              <img src="assets/huntrix-trio.jpg" alt="Postavičky Huntrix z narozeninové pozvánky" width="505" height="480" loading="lazy">
-              <div class="huntrix-badge">Téma: Huntrix ★</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- SEKCE POTVRZENÍ ÚČASTI (RSVP) -->
+    <!-- SEKCE POTVRZENÍ ÚČASTI (RSVP) s pozadím Huntrix -->
     <section id="rsvp" class="section">
       <div class="container">
-        <div class="section-header">
-          <span class="sticker-tag">📣 Dejte nám vědět</span>
-          <h2>Prosíme o potvrzení účasti</h2>
-          <p class="section-sub">Vyplňte krátký formulář – odpověď se nám rovnou uloží do seznamu hostů. Nebo nám klidně napište či zavolejte.</p>
-        </div>
+        <div class="rsvp-huntrix-wrap">
+          <div class="section-header rsvp-header">
+            <span class="sticker-tag sticker-dark">📣 Dejte nám vědět</span>
+            <h2>Prosíme o potvrzení účasti</h2>
+            <p class="section-sub">Vyplňte krátký formulář – odpověď se nám rovnou uloží do seznamu hostů. Nebo nám klidně napište či zavolejte.</p>
+          </div>
 
-        <div class="rsvp-layout">
+          <div class="rsvp-layout">
           <!-- Formulář na čtverečkovaném papíru -->
           <div class="grid-note rsvp-form-card">
             <div class="washi-tape washi-pink" aria-hidden="true"></div>
@@ -585,38 +534,6 @@
             </div>
           </aside>
         </div>
-      </div>
-    </section>
-
-    <!-- SEKCE ORIGINÁLNÍ POZVÁNKA -->
-    <section id="pozvanka" class="section">
-      <div class="container">
-        <div class="invitation-showcase">
-          <div class="invitation-copy">
-            <span class="sticker-tag">🖨️ Na ledničku nebo do mobilu</span>
-            <h2>Originální pozvánka</h2>
-            <p>
-              Chcete si pozvánku uložit do telefonu nebo vytisknout? Klikněte na obrázek pro zvětšení nebo si stáhněte originál v plné kvalitě.
-            </p>
-            <div class="card-actions">
-              <button type="button" class="btn btn-primary" id="open-lightbox-btn">
-                🔍 Zvětšit pozvánku
-              </button>
-              <a href="zorka%20pozvanka.png" download="Zorka-pozvanka-6-narozeniny.png" class="btn btn-secondary">
-                ⬇️ Stáhnout pozvánku (PNG)
-              </a>
-            </div>
-            <p class="bm-invite-note">
-              Tištěná pozvánka i interaktivní web v jednom stylu od
-              <a href="https://blackmango.cz/?utm_source=zorky-oslava&utm_medium=invite_note" target="_blank" rel="noopener noreferrer">Black Mango</a>.
-            </p>
-          </div>
-
-          <button type="button" class="invitation-thumb-btn" id="open-lightbox-img" aria-label="Zvětšit originální pozvánku">
-            <div class="washi-tape washi-pink" aria-hidden="true"></div>
-            <img src="assets/pozvanka-preview.jpg" alt="Originální pozvánka na 6. narozeniny Zorky" width="800" height="1128" loading="lazy">
-            <span class="zoom-badge">🔍 Zvětšit</span>
-          </button>
         </div>
       </div>
     </section>
@@ -650,19 +567,6 @@
     </div>
   </footer>
 
-  <!-- Lightbox pro originální pozvánku -->
-  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Originální pozvánka na oslavu Zorky">
-    <div class="lightbox-backdrop" id="lightbox-backdrop"></div>
-    <div class="lightbox-content">
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Zavřít náhled">✕</button>
-      <img src="zorka%20pozvanka.png" alt="Originální pozvánka na 6. narozeniny Zorky v plném rozlišení">
-      <div class="lightbox-bar">
-        <a href="zorka%20pozvanka.png" download="Zorka-pozvanka-6-narozeniny.png" class="btn btn-small btn-primary">⬇️ Stáhnout PNG</a>
-        <button type="button" class="btn btn-small btn-outline" id="print-invite-btn">🖨️ Vytisknout</button>
-      </div>
-    </div>
-  </div>
-
-  <script src="script.js?v=2"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
